@@ -5,9 +5,9 @@ metadata:
   namespace: qgsxo3
 data:
   BACKEND_URL: "http://python-backend:8080"
-  REQUEST_INTERVAL: "1"
-  COMPUTE_DURATION: "10"
-  CONCURRENT_REQUESTS: "10"
+  REQUEST_INTERVAL: "30"
+  COMPUTE_DURATION: "1"
+  CONCURRENT_REQUESTS: "1"
 ---
 apiVersion: apps/v1
 kind: Deployment
