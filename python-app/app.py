@@ -32,7 +32,7 @@ def cpu_intensive_prime_calc(duration_seconds: float) -> int:
 @app.route("/api/message", methods=["GET"])
 def get_message():
     return jsonify({
-        "message": "Hello from Python!",
+        "message": "Hello from Python v2.0!",
         "application": "Kubernetes homework"
     })
 
