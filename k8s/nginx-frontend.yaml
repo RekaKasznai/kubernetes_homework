@@ -33,7 +33,7 @@ data:
         </style>
     </head>
     <body>
-        <h1>Kubernetes Two-Tier Web Application (qgsxo3)</h1>
+        <h1>Kubernetes Two-Tier Web Application (qgsxo3) - v2</h1>
         <p>Frontend served by Nginx, API requests proxied to Python Backend.</p>
         <div>
             <button onclick="callApi('/api/message')">Get Message (/api/message)</button>
