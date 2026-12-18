@@ -1,0 +1,57 @@
+namespace: qgsxo3
+
+backend:
+  name: python-backend
+  replicas: 2
+  image:
+    repository: reka06/python-homework
+    tag: "2.0"
+    pullPolicy: Always
+  port: 5000
+  servicePort: 8080
+  appVersion: "2.0"
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 50
+
+frontend:
+  name: nginx-frontend
+  replicas: 1
+  image:
+    repository: nginx
+    tag: "1.27-alpine"
+    pullPolicy: IfNotPresent
+  port: 80
+  nodePort: 31416
+  title: "Kubernetes Two-Tier Web Application (qgsxo3) - Helm"
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+loadGenerator:
+  enabled: true
+  name: python-load-generator
+  replicas: 1
+  requestInterval: "30"
+  computeDuration: "1"
+  concurrentRequests: "1"
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi

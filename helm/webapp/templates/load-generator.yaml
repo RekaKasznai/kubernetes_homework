@@ -1,0 +1,42 @@
+{{- if .Values.loadGenerator.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: load-generator-config
+  namespace: {{ .Release.Namespace }}
+data:
+  BACKEND_URL: "http://{{ .Values.backend.name }}:{{ .Values.backend.servicePort }}"
+  REQUEST_INTERVAL: {{ .Values.loadGenerator.requestInterval | quote }}
+  COMPUTE_DURATION: {{ .Values.loadGenerator.computeDuration | quote }}
+  CONCURRENT_REQUESTS: {{ .Values.loadGenerator.concurrentRequests | quote }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.loadGenerator.name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: {{ .Values.loadGenerator.name }}
+spec:
+  replicas: {{ .Values.loadGenerator.replicas }}
+  selector:
+    matchLabels:
+      app: {{ .Values.loadGenerator.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.loadGenerator.name }}
+    spec:
+      containers:
+        - name: {{ .Values.loadGenerator.name }}
+          image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
+          imagePullPolicy: {{ .Values.backend.image.pullPolicy }}
+          env:
+            - name: APP_MODE
+              value: "load-generator"
+          envFrom:
+            - configMapRef:
+                name: load-generator-config
+          resources:
+            {{- toYaml .Values.loadGenerator.resources | nindent 12 }}
+{{- end }}

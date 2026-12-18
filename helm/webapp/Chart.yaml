@@ -1,0 +1,6 @@
+apiVersion: v2
+name: webapp
+description: Two-tier Python and Nginx web application Helm chart (qgsxo3)
+type: application
+version: 0.1.0
+appVersion: "2.0"
